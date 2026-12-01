@@ -18,6 +18,7 @@
 
 ## 📝 Descripción del Proyecto
 
+Fair Lodging es una herramienta de análisis de datos que ayuda a agencias de alquiler temporal a fijar precios competitivos. A partir de anuncios reales de Airbnb en 14 países de Latinoamérica, compara cada propiedad con otras similares según su ubicación, tamaño, comodidades y reputación, y estima un rango de precio por noche respaldado por datos en lugar de intuición.
 
 ---
 

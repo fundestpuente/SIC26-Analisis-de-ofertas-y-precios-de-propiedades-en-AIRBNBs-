@@ -31,7 +31,7 @@ CSV_ENTRADA = os.path.join(CARPETA_DATA, "airbnb_latam_limpio_copy.csv")
 CSV_UNIDO = os.path.join(CARPETA_DATA, "airbnb_latam_precios_hoy.csv")
 
 # Rango por defecto (si no se pasan argumentos). Fila 0 = primera fila del CSV.
-INICIO, FIN = 0, 355
+INICIO, FIN = 0, 177
 
 DOMINIO = "https://www.airbnb.com.ec"
 ADULTOS = 1
@@ -45,23 +45,25 @@ FECHAS_A_PROBAR = [
     ("2026-12-17", "2026-12-18"),   # jue
     ("2027-01-12", "2027-01-13"),   # mar
     ("2027-01-14", "2027-01-15"),   # jue
-    ("2027-01-19", "2027-01-20"),   # mar
+    ("2027-01-19", "2027-01-20"),
+    ("2027-01-19", "2027-01-22"),   # mar
     ("2027-01-26", "2027-01-27"),   # mar
     ("2027-02-02", "2027-02-03"),   # mar
     ("2027-02-16", "2027-02-17"),   # mar
     ("2027-02-23", "2027-02-24"),   # mar
     ("2027-03-02", "2027-03-03"),   # mar
     ("2027-03-09", "2027-03-10"),   # mar
-    ("2027-04-13", "2027-04-14"),   # mar
+    ("2027-04-13", "2027-04-14"),
+    ("2027-04-13", "2027-04-15")   
 ]
 
-HEADLESS = True                   # False = ves el navegador (útil para revisar)
+HEADLESS = False                 # False = ves el navegador (útil para revisar)
 LIMITE_PRUEBA = None              # un número para probar con pocos (ej. 5)
 PAUSA_MIN, PAUSA_MAX = 4, 9       # segundos al azar entre anuncios
 PAUSA_ENTRE_FECHAS = (2, 4)       # segundos al azar entre un intento de fecha y otro
 GUARDAR_CADA = 10
-TIMEOUT_CARGA = 45_000            # ms para cargar la página
-TIMEOUT_PRECIO = 20_000           # ms para que aparezca el precio
+TIMEOUT_CARGA = 5_000            # ms para cargar la página
+TIMEOUT_PRECIO = 5_000           # ms para que aparezca el precio
 
 CARPETA_DEBUG = os.path.join(CARPETA_DATA, "debug_capturas")   # capturas de los que fallan
 
