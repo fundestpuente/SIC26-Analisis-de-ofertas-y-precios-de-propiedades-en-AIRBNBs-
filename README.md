@@ -1,8 +1,8 @@
-# Titulo  
-**Sub titulo**
+# Análisis y estimación de precios de alojamientos Airbnb en Latinoamérica
+**Herramienta de análisis de datos y estimación de tarifas competitivas según ubicación geográfica y características**
 
 **Curso:** Samsung Innovation Campus – Módulo de Python (Ecuador 2026)  
-**Sección:** EC...
+**Sección:** EC-A
 
 
 ---
@@ -82,6 +82,6 @@ ANÁLISIS Y VISUALIZACIÓN DE LA CALIDAD DEL AIRE/
 
 ## 🌱 Impacto del Proyecto
 
-
+Este proyecto permite que las agencias de gestión de alquileres temporales en Latinoamérica reemplacen la fijación intuitiva de tarifas por decisiones financieras respaldadas en datos reales del mercado. Al contar con precios de referencia ajustados a la ubicación, capacidad y características de cada propiedad, se reduce el riesgo de sobrevaloración (que disminuye la ocupación) y de infravaloración (que reduce los ingresos), fortaleciendo la competitividad, la transparencia y la sostenibilidad económica en el sector turístico regional.
 
 
