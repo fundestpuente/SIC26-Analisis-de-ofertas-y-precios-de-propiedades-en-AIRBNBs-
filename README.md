@@ -20,7 +20,6 @@
 
 Fair Lodging es una herramienta de análisis de datos que ayuda a agencias de alquiler temporal a fijar precios competitivos. A partir de anuncios reales de Airbnb en 14 países de Latinoamérica, compara cada propiedad con otras similares según su ubicación, tamaño, comodidades y reputación, y estima un rango de precio por noche respaldado por datos en lugar de intuición.
 
-Nuestro equipo busca desarrollar una herramienta de análisis de datos en Python sobre registros de Airbnb (filtrados a 14 países de Latinoamérica) para identificar patrones de precios, comparar alojamientos similares según ubicación, capacidad, servicios y reputación, y estimar tarifas de referencia mediante un modelo de regresión que respalde decisiones financieras basadas en datos.
 ---
 
 ## ⚙️ Instrucciones de Instalación y Ejecución
