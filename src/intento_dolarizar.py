@@ -9,7 +9,7 @@ Scraper de precios actuales (USD) para los anuncios de airbnb_latam_limpio_copy.
   desde donde quedó: salta los anuncios que ya tienen 'estado'.
 
 Requisitos:
-    pip install pandas playwright
+    pip install -r requirements.txt
     playwright install chromium
 """
 
@@ -25,7 +25,7 @@ import pandas as pd
 from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout, Error as PWError
 
 # ============ 1. CONFIGURACIÓN ============
-# Rutas armadas desde la ubicación del script (notebooks/) hacia data/
+# Rutas armadas desde la ubicación del script (src/) hacia data/
 CARPETA_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 CSV_ENTRADA = os.path.join(CARPETA_DATA, "airbnb_latam_limpio_copy.csv")
 CSV_UNIDO = os.path.join(CARPETA_DATA, "airbnb_latam_precios_hoy.csv")

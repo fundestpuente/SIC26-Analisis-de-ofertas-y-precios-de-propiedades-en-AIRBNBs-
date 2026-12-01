@@ -1,0 +1,6 @@
+ipykernel
+matplotlib
+notebook
+numpy
+pandas
+playwright

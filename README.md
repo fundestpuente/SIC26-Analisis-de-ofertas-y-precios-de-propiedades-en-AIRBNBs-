@@ -1,87 +1,95 @@
 # Análisis y estimación de precios de alojamientos Airbnb en Latinoamérica
-**Herramienta de análisis de datos y estimación de tarifas competitivas según ubicación geográfica y características**
+**Proyecto de análisis de datos para explorar anuncios y comparar precios actuales de alojamientos de Airbnb en Latinoamérica.**
 
-**Curso:** Samsung Innovation Campus – Módulo de Python (Ecuador 2026)  
+**Curso:** Samsung Innovation Campus – Módulo de Python (Ecuador 2026)
 **Sección:** EC-A
-
 
 ---
 
 ## 👥 Integrantes del Grupo
--Mateo Gallegos
--Niurka Roca
--Geanella Santana
--Mauro García
--Jeanpierre Cedeño
+- Mateo Gallegos
+- Niurka Roca
+- Geanella Santana
+- Mauro García
+- Jeanpierre Cedeño
 
 ---
 
 ## 📝 Descripción del Proyecto
 
-Fair Lodging es una herramienta de análisis de datos que ayuda a agencias de alquiler temporal a fijar precios competitivos. A partir de anuncios reales de Airbnb en 14 países de Latinoamérica, compara cada propiedad con otras similares según su ubicación, tamaño, comodidades y reputación, y estima un rango de precio por noche respaldado por datos en lugar de intuición.
+Fair Lodging analiza anuncios de Airbnb de Latinoamérica para explorar sus características y comparar los precios por noche con cotizaciones actuales en USD. El proyecto incluye notebooks para limpiar y explorar los datos, y scripts para consultar precios, combinar los resultados y generar un archivo unificado para el análisis.
 
 ---
 
 ## ⚙️ Instrucciones de Instalación y Ejecución
 
 ### Requisitos
-- **Python 3.13+**
-- **Librerías:** incluidas en `requirements.txt`
-- **Jupyter Notebook** o **VS Code** con la extensión de Jupyter
-
----
+- **Python 3.13 o superior**
+- **Dependencias de Python:** especificadas en `requirements.txt`
+- **Jupyter Notebook** para ejecutar los notebooks (se instala como dependencia)
+- **Chromium de Playwright** solo si se va a ejecutar el script de consulta de precios
 
 ### 🪜 Pasos de Ejecución
 
-1. **Clonar el repositorio o ubicarte en la carpeta del proyecto:**
+1. **Clonar el repositorio y entrar en la carpeta del proyecto:**
    ```bash
-   git clone 
+   git clone https://github.com/fundestpuente/SIC26-Analisis-de-ofertas-y-precios-de-propiedades-en-AIRBNBs-.git
+   cd SIC26-Analisis-de-ofertas-y-precios-de-propiedades-en-AIRBNBs-
+   ```
+2. **Instalar las dependencias:**
+   ```bash
+   python -m pip install -r requirements.txt
    ```
 
-2. **Instalar dependencias:**
+3. **(Opcional) Instalar Chromium si se ejecutará el recolector de precios:**
    ```bash
-   pip install -r requirements.txt
-      ```
+   playwright install chromium
+   ```
 
-3. **Abrir el notebook principal:**
-   ```bash
-   jupyter notebook main.ipynb
-      ```
-   o directamente desde VS Code con la extensión de Jupyter.
+4. **Ejecutar el flujo de análisis:**
+   - Abrir `notebooks/notebook 01 limpieza.ipynb` y ejecutar sus celdas para limpiar los datos.
+   - Para recolectar cotizaciones, ejecutar desde la raíz del proyecto:
+     ```bash
+     python src/intento_dolarizar.py 0 355
+     ```
+     Los argumentos indican el rango de filas que se consultará. Si se omiten, se usa el rango configurado en el script.
+   - Para combinar los lotes de cotizaciones:
+     ```bash
+     python src/intento_dolarizar.py unir
+     ```
+   - Para unir las cotizaciones con el inventario limpio y validar los precios:
+     ```bash
+     python src/unificar_precios.py --datos data --salida data/airbnb_latam_unificado.csv
+     ```
+   - Abrir `notebooks/notebook 02 exploracion USD.ipynb` para explorar y visualizar los resultados.
 
 ---
 
-## 📂 Estructura del Código (sugerida)
+## 📂 Estructura del Código
 ```
-ANÁLISIS Y VISUALIZACIÓN DE LA CALIDAD DEL AIRE/
+SIC26-Analisis-de-ofertas-y-precios-de-propiedades-en-AIRBNBs-/
 │
-├── data/                       # Archivos de datos
-│   └── .csv
-│
-├── graphs/                     # Gráficos generados automáticamente
-│   ├── .png
-│
-├── src/                        # Código fuente de los módulos
-│   ├── .py
-│
-├── main.ipynb                  # Notebook principal del proyecto
-├── requirements.txt            # Dependencias del entorno
-├── .gitignore
+├── data/                              # datos originales, limpios y cotizaciones CSV
+├── notebooks/                         # notebooks de limpieza y exploración
+│   ├── notebook 01 limpieza.ipynb
+│   └── notebook 02 exploracion USD.ipynb
+├── src/                               # scripts para recolectar y unificar precios
+│   ├── intento_dolarizar.py
+│   └── unificar_precios.py
+├── requirements.txt                   # dependencias de Python
 └── README.md
-
 ```
 
 ---
 
 ## ✅ Herramientas Implementadas
 - **Lenguaje:** Python 3.13+
-- **Librerías principales:** `pandas, numpy, matplotlib, seaborn`
-- **Otras herramientas:** `Jupyter Notebook / VS Code, Git + GitHub`
+- **Librerías:** `pandas`, `numpy`, `matplotlib`, `playwright`
+- **Entorno de análisis:** Jupyter Notebook / VS Code
+- **Control de versiones:** Git y GitHub
 
 ---
 
 ## 🌱 Impacto del Proyecto
 
-Este proyecto permite que las agencias de gestión de alquileres temporales en Latinoamérica reemplacen la fijación intuitiva de tarifas por decisiones financieras respaldadas en datos reales del mercado. Al contar con precios de referencia ajustados a la ubicación, capacidad y características de cada propiedad, se reduce el riesgo de sobrevaloración (que disminuye la ocupación) y de infravaloración (que reduce los ingresos), fortaleciendo la competitividad, la transparencia y la sostenibilidad económica en el sector turístico regional.
-
-
+El proyecto organiza información de anuncios y cotizaciones de alojamientos para facilitar la exploración de precios y características del mercado en Latinoamérica. Sus resultados ofrecen referencias basadas en datos para apoyar el análisis de tarifas, sin reemplazar la evaluación de cada propiedad y sus condiciones particulares.
