@@ -8,11 +8,11 @@
 ---
 
 ## 👥 Integrantes del Grupo
--
--
--
--
--
+-Mateo Gallegos
+-Niurka Roca
+-Geanella Santana
+-Mauro García
+-Jeanpierre Cedeño
 
 ---
 
